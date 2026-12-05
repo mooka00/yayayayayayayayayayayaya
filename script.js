@@ -14,28 +14,21 @@ function Render() {
     listWorkshops.innerHTML = ''
     workshops.forEach((el) => {
         if (freePlaces.checked) {
-            if (el.places > 0) {
-                if (categories.value === el.category) {
-                    const li = document.createElement('li')
-                    li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
-                    listWorkshops.append(li)
-                } else if (categories.value === '') {
-                    const li = document.createElement('li')
-                    li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
-                    listWorkshops.append(li)
-                }
+            if (el.places === 0) {
+                return
             }
-            } else if (categories.value === el.category) {
-                const li = document.createElement('li')
-                li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
-                listWorkshops.append(li)
-            } else if (categories.value === '') {
-                const li = document.createElement('li')
-                li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
-                listWorkshops.append(li)
-            }
+        }
+        if (categories.value === el.category) {
+            const li = document.createElement('li')
+            li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
+            listWorkshops.append(li)
+        } else if (categories.value === '') {
+            const li = document.createElement('li')
+            li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
+            listWorkshops.append(li)
+        }
 
-        })
+    })
     console.log(freePlaces.checked)
 }
 
