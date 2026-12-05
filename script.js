@@ -12,23 +12,25 @@ const listWorkshops = document.getElementById('listWorkshops')
 
 function Render() {
     listWorkshops.innerHTML = ''
-    workshops.forEach((el) => {
+    const fara = workshops.filter((work) => {
+        return work.category === categories.value || categories.value === ''
+    })
+    fara.forEach((el) => {
         if (freePlaces.checked) {
             if (el.places === 0) {
                 return
             }
         }
-        if (categories.value === el.category) {
-            const li = document.createElement('li')
-            li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
-            listWorkshops.append(li)
-        } else if (categories.value === '') {
-            const li = document.createElement('li')
-            li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
-            listWorkshops.append(li)
-        }
+        const li = document.createElement('li')
+        li.append(`Название: ${el.title}, категория: ${el.category}, места: ${el.places}`)
+        const button = document.createElement('button')
+        button.textContent = "Подробнее"
+        listWorkshops.append(li, button)
 
-    })
+    });
+    
+    console.log(fara)
+    
     console.log(freePlaces.checked)
 }
 
